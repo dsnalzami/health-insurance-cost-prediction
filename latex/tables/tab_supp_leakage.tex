@@ -1,0 +1,65 @@
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{7.5cm}}
+\caption{Leakage registry: role and use of every column of the data file}\label{tab:s_leakage}\\
+\toprule
+Column & Role & Use \\
+\midrule
+\endfirsthead
+\caption[]{Leakage registry (continued)}\\
+\toprule
+Column & Role & Use \\
+\midrule
+\endhead
+ID & identifier & not loaded as feature; merge key t to t+1 \\
+ID\_\allowbreak{}policy & group\_\allowbreak{}key & group key for folds, bootstrap and roster \\
+ID\_\allowbreak{}insured & identifier & not loaded \\
+period & time\_\allowbreak{}index & row selection (t and t+1) \\
+date\_\allowbreak{}effect\_\allowbreak{}insured & date & not loaded (only through exposure\_\allowbreak{}clean of year t) \\
+date\_\allowbreak{}lapse\_\allowbreak{}insured & unsafe\_\allowbreak{}backfilled & never loaded \\
+date\_\allowbreak{}effect\_\allowbreak{}policy & date & not loaded \\
+date\_\allowbreak{}lapse\_\allowbreak{}policy & unsafe\_\allowbreak{}backfilled & never loaded \\
+year\_\allowbreak{}effect\_\allowbreak{}insured & date & not loaded \\
+year\_\allowbreak{}lapse\_\allowbreak{}insured & unsafe\_\allowbreak{}backfilled & never loaded \\
+year\_\allowbreak{}effect\_\allowbreak{}policy & date & not loaded \\
+year\_\allowbreak{}lapse\_\allowbreak{}policy & unsafe\_\allowbreak{}backfilled & never loaded \\
+exposure\_\allowbreak{}time & unsafe\_\allowbreak{}use\_\allowbreak{}exposure\_\allowbreak{}clean & never loaded \\
+lapse & status\_\allowbreak{}in\_\allowbreak{}period & year t: population (active 31 Dec t) and roster; t+1: population definition and RO3 nuisance indicator (training only, 0 for prediction) \\
+seniority\_\allowbreak{}insured & insured\_\allowbreak{}contract & feature (year t) \\
+seniority\_\allowbreak{}policy & insured\_\allowbreak{}contract & not loaded \\
+type\_\allowbreak{}policy & insured\_\allowbreak{}contract & collective indicator for subgroups and the GLM co-insured interaction (nested in type\_\allowbreak{}policy\_\allowbreak{}dg) \\
+type\_\allowbreak{}policy\_\allowbreak{}dg & insured\_\allowbreak{}contract & feature (year t) \\
+type\_\allowbreak{}product & insured\_\allowbreak{}contract & feature (year t); dental rule; t+1 only for switch counts (none) \\
+reimbursement & insured\_\allowbreak{}contract & feature (year t) \\
+new\_\allowbreak{}business & insured\_\allowbreak{}contract & feature (year t) \\
+distribution\_\allowbreak{}channel & insured\_\allowbreak{}contract & feature (year t) \\
+gender & insured\_\allowbreak{}contract & feature (year t) \\
+age & insured\_\allowbreak{}contract & feature (year t) \\
+premium & economic & year t: P in B3a, B3b, B4 only; t+1 (premium\_\allowbreak{}t1): RO2 ranking benchmark only, never a feature; cohort 2018 premium\_\allowbreak{}t1 (2019) not loaded before the freeze stamp \\
+cost\_\allowbreak{}claims\_\allowbreak{}year & economic\_\allowbreak{}outcome & year t: E\_\allowbreak{}own and E\_\allowbreak{}pol (annualised with floor 0.25); t+1: target; 2019 not loaded before the freeze stamp \\
+n\_\allowbreak{}medical\_\allowbreak{}services & economic\_\allowbreak{}outcome & year t: E\_\allowbreak{}own (annualised, cost per service); t+1: never a target; 2019 not loaded \\
+n\_\allowbreak{}insured\_\allowbreak{}pc & area\_\allowbreak{}context & not loaded \\
+n\_\allowbreak{}insured\_\allowbreak{}mun & area\_\allowbreak{}context & not loaded \\
+n\_\allowbreak{}insured\_\allowbreak{}prov & area\_\allowbreak{}context & not loaded \\
+IICIMUN & area\_\allowbreak{}context & not loaded \\
+IICIPROV & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}H & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}GI & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}II & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}IE\_\allowbreak{}P & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}IE\_\allowbreak{}S & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}IE\_\allowbreak{}T & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}GE\_\allowbreak{}P & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}GE\_\allowbreak{}S & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}GE\_\allowbreak{}T & area\_\allowbreak{}context & not loaded \\
+C\_\allowbreak{}C & area\_\allowbreak{}context & not loaded \\
+flag\_\allowbreak{}jan1\_\allowbreak{}lapse & quality\_\allowbreak{}flag & year t: roster filter; t+1: population definition only \\
+flag\_\allowbreak{}future\_\allowbreak{}lapse\_\allowbreak{}date & quality\_\allowbreak{}flag & not loaded \\
+flag\_\allowbreak{}exposure\_\allowbreak{}zero\_\allowbreak{}active & quality\_\allowbreak{}flag & not loaded \\
+flag\_\allowbreak{}context\_\allowbreak{}missing & quality\_\allowbreak{}flag & not loaded \\
+lapse\_\allowbreak{}date\_\allowbreak{}in\_\allowbreak{}period & derived\_\allowbreak{}clean & not loaded (enters exposure\_\allowbreak{}clean only) \\
+exposure\_\allowbreak{}clean & derived\_\allowbreak{}clean & year t: feature e\_\allowbreak{}t, exposure band, annualisation of E\_\allowbreak{}own and E\_\allowbreak{}pol; t+1: offset and evaluation only, never a feature \\
+lapsed\_\allowbreak{}in\_\allowbreak{}period & derived\_\allowbreak{}clean & not loaded \\
+derived: co-insured year-end lapsers of t & derived & excluded from E\_\allowbreak{}pol (main); included in the roster sensitivity \\
+derived: co\_\allowbreak{}sum\_\allowbreak{}ann (total co-insured cost) & derived & not a feature and not written to the cohort files \\
+derived: exposure\_\allowbreak{}clean of t+1 below full year & derived & offset and evaluation only \\
+\bottomrule
+\end{longtable}

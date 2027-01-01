@@ -1,0 +1,25 @@
+item,cohort2017,cohort2018,source,note
+pct_exposure_t_below_floor_0.25,1.14,2.26,s6_01 (year-t data and t+1 status and exposure only),
+pct_collective,42.87,38.82,s6_01 (year-t data and t+1 status and exposure only),
+n_policies_gt_200,3,1,s6_01 (year-t data and t+1 status and exposure only),
+pct_insured_in_policies_gt_200,3.06,0.39,s6_01 (year-t data and t+1 status and exposure only),
+pct_single_insured,22.03,23.13,s6_01 (year-t data and t+1 status and exposure only),
+pct_new_business_t,11.97,10.48,s6_01 (year-t data and t+1 status and exposure only),
+mean_age,45.79,46.45,s6_01 (year-t data and t+1 status and exposure only),
+pct_product_I_international,1.66,1.22,s6_01 (year-t data and t+1 status and exposure only),
+pct_product_P,16.51,18.95,s6_01 (year-t data and t+1 status and exposure only),
+n_distribution_channel_D,4,125,s6_01 (year-t data and t+1 status and exposure only),
+pct_reimbursement_yes,17.36,19.37,s6_01 (year-t data and t+1 status and exposure only),
+services_per_exposure_year_t,17.294,18.749,s6_01 (year-t data and t+1 status and exposure only),
+cost_per_exposure_year_t,674.74,694.23,s6_01 (year-t data and t+1 status and exposure only),
+pct_any_claim_year_t,80.46,80.98,s6_01 (year-t data and t+1 status and exposure only),
+mean_premium_year_t,890.26,929.82,s6_01 (year-t data and t+1 status and exposure only),
+log_premium_centring_constant,6.67717,6.721907,s6_01 (year-t data and t+1 status and exposure only),
+pct_mid_year_lapse_t1,3.246,3.42,s6_01 (year-t data and t+1 status and exposure only),
+pct_insured_partial_t1,3.246,3.42,s6_01 (year-t data and t+1 status and exposure only),
+mean_exposure_t1,0.98278,0.97976,s6_01 (year-t data and t+1 status and exposure only),
+loss_ratio_full_year_rows_t1,0.741 (2018),0.704 (2019),"S0b s0b_01_target_by_year.csv, dental included",2019 aggregate seen before the freeze; not recomputed (gate)
+international_product_full_year_mean_cost_t1,about 500 (2017 and 2018),"821.92 (2019, n 682)",S0b s0b_01_standardized_cost_by_year.csv,2019 aggregate seen before the freeze; not recomputed (gate)
+n_medical_services_definition,comparable 2017 and 2018,changes in 2019,S0b,services are a year-t feature only; cohort 2018 uses 2018 services
+policy_28288_zero_cost,zero cost in 2017 (and 2018),-,s6_01_zero_cost_policies.csv,kept; flagged
+distribution_channel_D_pooled,pooled with the reference (n 4 in cohort 2017),n 125 in cohort 2018,s6_01_a_levels.csv,GLM pools a level with fewer than 30 training rows with the reference; LightGBM sees few training rows of D

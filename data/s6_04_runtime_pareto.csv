@@ -1,0 +1,9 @@
+learner,rung,train_s,inference_s_cohort2017,n_parameters_or_rounds,oof_deviance_explained_balanced,pareto_train,pareto_inference,note
+glm,A,0.8446664810180664,0.1487708091735839,36,0.09962684292834068,False,True,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"
+lgb,A,0.7714676856994629,0.447512149810791,284,0.12065783759699822,False,False,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"
+glm,Aown,4.974471092224121,0.4773652553558349,52,0.22230234952607253,False,True,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"
+lgb,Aown,1.2310917377471924,0.5721290111541748,515,0.23282834134775132,True,True,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"
+glm,Apol,3.8970680236816406,0.3486876487731933,46,0.10569518262885425,False,False,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"
+lgb,Apol,0.6381521224975586,0.3192324638366699,238,0.12846780691534365,True,True,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"
+glm,full,7.367800951004028,0.5350484848022461,62,0.2215398009268067,False,False,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"
+lgb,full,1.6160340309143066,0.9484517574310303,537,0.23354700666377481,True,True,"single fit on all of cohort 2017; GLM single thread (IRLS), LightGBM 4 threads"

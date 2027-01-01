@@ -1,0 +1,27 @@
+\begin{tabular}{llll}
+\toprule
+Quantity & Cohort & $P_1$ scale & $P_2$ scale \\
+\midrule
+LightGBM, $C$ (frozen co-insured features) & 2018 test & 0.0026 [0.0005, 0.0048] & 0.0010 [$-$0.0003, 0.0023] \\
+LightGBM, $C_{\mathrm{cred}}$ & 2018 test & 0.0014 [$-$0.0001, 0.0029] & 0.0005 [$-$0.0003, 0.0014] \\
+LightGBM, $C_{\mathrm{cred}} - C$ & 2018 test & $-$0.0012 [$-$0.0029, 0.0004] & $-$0.0005 [$-$0.0017, 0.0006] \\
+LightGBM, co-insured marginal & 2018 test & 0.0093 [0.0066, 0.0118] & 0.0099 [0.0072, 0.0128] \\
+LightGBM, credibility marginal & 2018 test & 0.0069 [0.0044, 0.0093] & 0.0081 [0.0050, 0.0110] \\
+GLM, $C$ (frozen co-insured features) & 2018 test & 0.0010 [$-$0.0005, 0.0022] & 0.0010 [0.0002, 0.0017] \\
+GLM, $C_{\mathrm{cred}}$ & 2018 test & 0.0011 [$-$0.0001, 0.0027] & 0.0012 [0.0003, 0.0023] \\
+GLM, $C_{\mathrm{cred}} - C$ & 2018 test & 0.0001 [$-$0.0012, 0.0017] & 0.0002 [$-$0.0005, 0.0011] \\
+GLM, co-insured marginal & 2018 test & 0.0092 [0.0067, 0.0114] & 0.0108 [0.0073, 0.0138] \\
+GLM, credibility marginal & 2018 test & 0.0063 [0.0042, 0.0084] & 0.0075 [0.0049, 0.0101] \\
+\midrule
+LightGBM, $C$ (frozen co-insured features) & 2017 OOF & 0.0007 [$-$0.0022, 0.0036] & $-$0.0006 [$-$0.0020, 0.0008] \\
+LightGBM, $C_{\mathrm{cred}}$ & 2017 OOF & $-$0.0001 [$-$0.0030, 0.0027] & $-$0.0007 [$-$0.0019, 0.0004] \\
+LightGBM, $C_{\mathrm{cred}} - C$ & 2017 OOF & $-$0.0008 [$-$0.0037, 0.0020] & $-$0.0001 [$-$0.0012, 0.0010] \\
+LightGBM, co-insured marginal & 2017 OOF & 0.0078 [0.0035, 0.0117] & 0.0053 [0.0017, 0.0089] \\
+LightGBM, credibility marginal & 2017 OOF & 0.0030 [$-$0.0010, 0.0065] & 0.0036 [0.0000, 0.0070] \\
+GLM, $C$ (frozen co-insured features) & 2017 OOF & $-$0.0008 [$-$0.0024, 0.0006] & $-$0.0006 [$-$0.0017, 0.0003] \\
+GLM, $C_{\mathrm{cred}}$ & 2017 OOF & 0.0009 [$-$0.0009, 0.0028] & 0.0001 [$-$0.0008, 0.0009] \\
+GLM, $C_{\mathrm{cred}} - C$ & 2017 OOF & 0.0017 [$-$0.0001, 0.0036] & 0.0007 [$-$0.0001, 0.0015] \\
+GLM, co-insured marginal & 2017 OOF & 0.0061 [0.0019, 0.0095] & 0.0084 [0.0048, 0.0121] \\
+GLM, credibility marginal & 2017 OOF & 0.0064 [0.0039, 0.0088] & 0.0055 [0.0027, 0.0084] \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,61 @@
+fit,stratum,factor,n_positive_in_stratum,upper_edge_fitted_log_mean
+outer training part of fold 0,0,2.065159313594777,,
+outer training part of fold 0,1,2.1174931061194524,,
+outer training part of fold 0,2,2.321230252966439,,
+outer training part of fold 0,3,2.308897247999471,,
+outer training part of fold 0,4,2.0853753729806583,,
+outer training part of fold 0,5,2.0153702043618384,,
+outer training part of fold 0,6,1.8746392577538356,,
+outer training part of fold 0,7,1.8157503235346513,,
+outer training part of fold 0,8,1.8331745491021068,,
+outer training part of fold 0,9,1.9307332109408675,,
+outer training part of fold 1,0,2.1109347798775397,,
+outer training part of fold 1,1,2.132494714065413,,
+outer training part of fold 1,2,2.257433985072141,,
+outer training part of fold 1,3,2.3671463832600095,,
+outer training part of fold 1,4,2.1108198293125504,,
+outer training part of fold 1,5,1.9091933140264494,,
+outer training part of fold 1,6,1.8749940103134157,,
+outer training part of fold 1,7,1.8845672153444468,,
+outer training part of fold 1,8,1.8277270358564561,,
+outer training part of fold 1,9,1.900413538115216,,
+outer training part of fold 2,0,2.056914192137658,,
+outer training part of fold 2,1,2.152878966060191,,
+outer training part of fold 2,2,2.3219694066180816,,
+outer training part of fold 2,3,2.3331038853011528,,
+outer training part of fold 2,4,2.00913971052092,,
+outer training part of fold 2,5,1.9018894991933823,,
+outer training part of fold 2,6,1.9310794479357078,,
+outer training part of fold 2,7,1.8918526593204634,,
+outer training part of fold 2,8,1.8587299477909083,,
+outer training part of fold 2,9,1.8605781686899772,,
+outer training part of fold 3,0,2.0327479536573327,,
+outer training part of fold 3,1,2.2106946372633742,,
+outer training part of fold 3,2,2.2680000313566,,
+outer training part of fold 3,3,2.1947242164918466,,
+outer training part of fold 3,4,1.9787661615208731,,
+outer training part of fold 3,5,1.937708833126026,,
+outer training part of fold 3,6,1.9333731361398447,,
+outer training part of fold 3,7,1.8805545375496127,,
+outer training part of fold 3,8,1.8343794311461128,,
+outer training part of fold 3,9,1.8771243988698458,,
+outer training part of fold 4,0,2.013831847519129,,
+outer training part of fold 4,1,2.1949336339205847,,
+outer training part of fold 4,2,2.2495242704438674,,
+outer training part of fold 4,3,2.2991348104899663,,
+outer training part of fold 4,4,1.9756780135647025,,
+outer training part of fold 4,5,1.9291606885238557,,
+outer training part of fold 4,6,1.9346650837039772,,
+outer training part of fold 4,7,1.832243140313327,,
+outer training part of fold 4,8,1.8694082196222324,,
+outer training part of fold 4,9,1.8861275334084813,,
+all of cohort 2017,0,2.074152267940175,4943.0,5.08317638584176
+all of cohort 2017,1,2.14842979133025,4942.0,5.306779849164803
+all of cohort 2017,2,2.2906550587371624,4943.0,5.4901337768548775
+all of cohort 2017,3,2.3131121225677447,4942.0,5.67502491130409
+all of cohort 2017,4,2.003581535088265,4942.0,5.864244378895232
+all of cohort 2017,5,1.952323849715884,4943.0,6.060043449237293
+all of cohort 2017,6,1.8978423650909413,4942.0,6.267069384564035
+all of cohort 2017,7,1.8615113369090703,4943.0,6.476346603354914
+all of cohort 2017,8,1.8528301757768053,4942.0,6.706092732468188
+all of cohort 2017,9,1.892855447682933,4943.0,inf

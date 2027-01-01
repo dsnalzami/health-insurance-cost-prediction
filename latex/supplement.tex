@@ -1,0 +1,227 @@
+% Supplementary material for the SOIC submission (online repository).
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[colorlinks,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdfauthor={Farrikh Alzami, Muhammad Naufal, Nurul Hashimah Ahamed Hassain Malim},pdftitle={Supplementary material},pdfcreator={},pdfproducer={}}
+\graphicspath{{figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand{\Lstar}{L^{*}}
+\title{Supplementary material for ``Individual and co-insured claims history in health insurance cost prediction: a policy-grouped temporal evaluation''}
+\author{Farrikh Alzami, Muhammad Naufal and Nurul Hashimah Ahamed Hassain Malim}
+\date{}
+\begin{document}
+\maketitle
+
+This supplement accompanies the article submitted to Statistics, Optimization \& Information Computing. Tables S1 to S9 and Figure S1 are referred to in the article by these numbers; the appendix of the article contains the remaining supporting tables.
+
+\section{Smearing factors of the lognormal two-part model}\label{sup:smear}
+
+\begin{table}[ht]
+\centering
+\caption{Smearing factors by stratum of the fitted log-mean, fit on the whole development cohort}\label{tab:s_smear}
+\small
+\input{tables/tab_supp_smearing.tex}
+\end{table}
+
+Table~\ref{tab:s_smear} gives the ten smearing factors of the lognormal two-part comparator, estimated within strata defined by deciles of the fitted log-mean on the whole development cohort. The factors range from about 1.85 to 2.31, so a single factor would misstate the retransformed mean in some strata by more than ten percent. The stratum edges are applied unchanged at prediction, where the log exposure is set to zero.
+
+
+\section{Selection rule by fold}\label{sup:lstar}
+
+\begin{table}[ht]
+\centering
+\caption{Fold-wise difference in mean deviance, GLM minus LightGBM, and seed spread}\label{tab:s_lstar}
+\small
+\resizebox{\textwidth}{!}{\input{tables/tab_supp_lstar.tex}}
+\end{table}
+
+Table~\ref{tab:s_lstar} lists the fold-wise differences $D_k$ in mean Tweedie deviance between the GLM and LightGBM, after each model's inner out-of-fold balance factor, together with their mean and the corrected standard error of the selection rule. LightGBM has the lower deviance in every fold on both rungs, and the mean difference exceeds the corrected standard error by a factor of about five on the full set and about four on the a priori set. The seed spread is the difference between the best inner losses of the two study seeds of the final study, in mean deviance units, and it is small relative to the fold-wise differences.
+
+
+\section{Shift between cohorts}\label{sup:shift}
+
+\begin{table}[ht]
+\centering
+\caption{Registry of covariate shift between the development and test cohorts}\label{tab:s_shift}
+\small
+\input{tables/tab_supp_shift.tex}
+\end{table}
+
+Table~\ref{tab:s_shift} lists year-$t$ covariates and year-$t+1$ exposure of the two cohorts; none of the entries uses 2019 cost. The test cohort has more insured with short year-$t$ exposure, fewer collective policies, a single policy above 200 insured and more services per exposure, the last being relevant because services enter the own-experience set. The distribution channel D has four insured in the development cohort, where the GLM pools it with the reference level, and 125 in the test cohort. An aggregate audit computed before the analysis plan was frozen also showed a lower full-year loss ratio in 2019 than in 2018 at nearly flat mean cost, which motivated centring the log premium within each cohort.
+
+
+
+\section{Runtime}\label{sup:runtime}
+
+Table~\ref{tab:s_runtime} gives the training and inference times of both learners on the four rungs of the article. On the whole development cohort, LightGBM on $A+E_{\mathrm{own}}$, $A+E_{\mathrm{pol}}$ and the full set lay on the Pareto front of deviance explained against training time.
+
+\begin{table}[ht]
+\centering
+\caption{Training and inference time on the whole development cohort}\label{tab:s_runtime}
+\small
+\input{tables/tab_supp_runtime.tex}
+\end{table}
+
+
+\section{Comparability scores}\label{sup:comp}
+
+\begin{table}[ht]
+\centering
+\caption{Mean absolute error and $R^2$ of every rung on the test cohort (post hoc, descriptive, tier 3)}\label{tab:s_maer2}
+\resizebox{\textwidth}{!}{\input{tables/tab_supp_mae_r2.tex}}
+\end{table}
+
+Table~\ref{tab:s_maer2} reports the mean absolute error and $R^2 = 1 - \sum_i (y_i - \hat{\mu}_i)^2 / \sum_i (y_i - \bar{y})^2$, with $\bar{y}$ the observed mean cost of the test cohort, for predicted cost on the test cohort, beside the deviance explained of each rung; the intervals reuse the replicate weights of the main paired policy bootstrap (seeds $[S, 5000, b]$, $B=2{,}000$). These scores are not decision scores of this study: the mean absolute error is consistent for the median rather than the mean, and $R^2$ is a squared-error score that is consistent for the mean but weights the largest costs heavily and ignores the Tweedie variance structure. The table was produced after the test results were known, by a script outside the hash stamp (s8\_04\_amendment\_descriptives.py) that reads only the frozen test predictions, under an amendment of the analysis plan that the plan's amendment log records. Claims experience lowers the mean absolute error by 62.7 euros for the GLM and by 57.2 euros for LightGBM, and it raises $R^2$ by about 0.056 for both learners. The $R^2$ values stay below 0.10 and well below the corresponding deviance explained, and the interval of the full GLM is much wider than that of LightGBM, because a few large costs dominate squared errors. The intercept-only model has a slightly negative $R^2$ because its rate comes from the development cohort.
+
+
+\section{Deviance curves over the scoring power}\label{sup:devc}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_deviance_curves.png}
+\caption{Deviance explained and $P_1$ over the Tweedie power of the score (test cohort, LightGBM)}\label{fig:s_devcurves}
+\end{figure}
+
+Figure~\ref{fig:s_devcurves} repeats the tier-1 comparison of the article at scoring powers from 1.1 to 1.9. Deviance explained of both rungs peaks near $p = 1.3$ to 1.4, and $P_1$ stays positive with an interval that excludes zero at every power, with its lowest lower bound at $p = 1.9$; it peaks near $p = 1.3$ and is slightly lower at $p = 1.1$ (0.1282). The scoring power 1.66 was fixed before the test as the profile-likelihood maximiser of the a priori GLM.
+
+
+\section{Exposure bands}\label{sup:bands}
+
+Table~\ref{tab:s_bands} gives observed over predicted cost by 2019 exposure band, described in the post hoc appendix of the article.
+
+\begin{table}[ht]
+\centering
+\caption{Observed over predicted cost by 2019 exposure band (LightGBM; post hoc)}\label{tab:s_bands}
+\small
+\resizebox{\textwidth}{!}{\input{tables/tab_supp_exposure_bands.tex}}
+\end{table}
+
+
+\section{Credibility benchmark}\label{sup:cred}
+
+The credibility benchmark is defined in the post hoc appendix of the article. Table~\ref{tab:s_cred_par} gives its estimated parameters by training part and Table~\ref{tab:s_cred_est} its increments on the test cohort and on development out-of-fold predictions.
+
+\begin{table}[ht]
+\centering
+\caption{Parameters of the credibility benchmark by training part}\label{tab:s_cred_par}
+\small
+\input{tables/tab_supp_cred_params.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Increments of the credibility benchmark against the frozen co-insured features (post hoc)}\label{tab:s_cred_est}
+\small
+\resizebox{\textwidth}{!}{\input{tables/tab_supp_cred_estimates.tex}}
+\end{table}
+
+
+\section{Leakage registry}\label{sup:leakage}
+
+Table~\ref{tab:s_leakage} lists every column of the shared data file with its role and its use in the study. Columns recorded after the prediction date or written back from later information are never loaded as features, and the exposure of year $t+1$ enters only the offset and the evaluation.
+
+\small
+\input{tables/tab_supp_leakage.tex}
+\normalsize
+
+
+\section{Literature queries}\label{sup:queries}
+
+The Scopus queries of the four clusters, exported on 25 December 2026, are listed below with the filter appended to every query.
+{\scriptsize
+\begin{verbatim}
+C1 (next-year health cost prediction):
+TITLE-ABS-KEY ( "health insurance" OR "medical insurance" OR "private health
+    insurance"
+        OR "health insurer*" OR "health plan*" OR insurer* OR insured OR
+            policyholder* OR "risk adjustment" )
+  AND TITLE ( "claim cost*" OR "claims cost*" OR "claim amount*" OR "claim
+      severity" OR "medical cost*"
+        OR "healthcare cost*" OR "health care cost*" OR "health expenditure*" OR
+            "medical expenditure*"
+        OR "healthcare expenditure*" OR "health care expenditure*" OR
+            "high-cost" OR "high cost"
+        OR "health care spending" OR "healthcare spending" OR "medical spending"
+            OR "health spending"
+        OR "cost prediction" )
+  AND TITLE-ABS-KEY ( predict* OR forecast* OR "machine learning" OR "regression
+      model*" OR "risk score*" )
+
+C2 (claim-cost distributions):
+TITLE-ABS-KEY ( ( tweedie OR "compound poisson" OR "frequency-severity" OR
+    "frequency severity"
+        OR "two-part model*" OR "hurdle model*" OR "zero-inflated" OR "aggregate
+            claim*"
+        OR "pure premium*" OR "loss cost*" OR "claim severity" OR "claim
+            frequenc*" )
+  AND ( insurance OR insurer* OR policyholder* OR actuar* OR "claim*" ) )
+
+C3 (a priori and a posteriori pricing):
+TITLE-ABS-KEY ( ( insurance OR insurer* OR insured OR policyholder* OR actuar* )
+  AND ( "a priori rat*" OR "a priori pric*" OR "a priori tariff*" OR "a
+      posteriori rat*"
+        OR "a posteriori pric*" OR "experience rating" OR "experience-rated" OR
+            "experience rated"
+        OR "credibility theory" OR "credibility model*" OR "credibility
+            premium*" OR "credibility estimat*"
+        OR buhlmann OR buehlmann OR "bonus-malus" OR "bonus malus" OR "claim*
+            history" OR "past claim*"
+        OR "prior claim*" OR "claims experience" OR ratemaking OR "rate making"
+            OR "risk classification" ) )
+
+C4 (machine learning for pricing and its evaluation):
+TITLE-ABS-KEY ( ( insurance OR insurer* OR policyholder* OR actuar* )
+  AND ( "gradient boosting" OR xgboost OR lightgbm OR catboost OR "neural
+      network*" OR "deep learning"
+        OR "random forest*" OR "machine learning" OR "generalized additive
+            model*" OR gamlss )
+  AND ( pricing OR ratemaking OR "rate making" OR "insurance premium*" OR "pure
+      premium*" OR tariff*
+        OR "claim cost*" OR "claim frequenc*" OR "claim severity" OR "claim
+            amount*" OR "loss cost*" )
+  AND ( gini OR lorenz OR "concentration curve*" OR "lift chart*" OR "double
+      lift" OR deviance
+        OR calibrat* OR "auto-calibration" OR "balance property" OR interpretab*
+            OR explainab* OR shap ) )
+
+Filter appended to every query:
+AND PUBYEAR > 2021 AND PUBYEAR < 2027
+AND ( LIMIT-TO ( SRCTYPE , "j" ) )
+AND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "re" ) )
+AND ( LIMIT-TO ( LANGUAGE , "English" ) )
+\end{verbatim}
+}
+
+\section{Pseudocode of the LightGBM offset}\label{sup:pseudo}
+
+The offset is passed as the initial score, as in the following pseudocode of the training and prediction steps.
+{\footnotesize
+\begin{verbatim}
+# pseudocode; full parameters and early-stopping callback in the released code
+b = log(sum(y_train) / sum(e_train))          # log base rate, training data
+train_set = lgb.Dataset(X_train, label=y_train,
+                        init_score=log(e_train) + b)
+valid_set = lgb.Dataset(X_valid, label=y_valid,
+                        init_score=log(e_valid) + b)
+booster = lgb.train(params, train_set,
+                    valid_sets=[valid_set])   # early stopping
+raw = booster.predict(X_new, raw_score=True)  # sum of trees, no offset
+rate = exp(raw + b)                           # annual rate at exposure 1
+deployable_rate = c * rate                    # c: OOF balance factor
+predicted_cost = deployable_rate * e_new      # evaluation at exposure
+\end{verbatim}
+}
+The validation part uses the base rate of the training part, and the balance factor $c$ is the development out-of-fold total cost over the out-of-fold total predicted cost.
+
+\end{document}
