@@ -6,10 +6,13 @@
 \pdfsuppressptexinfo=-1
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{placeins}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{longtable}
+\usepackage{etoolbox}
 \usepackage[colorlinks,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
 \hypersetup{pdfauthor={Farrikh Alzami, Muhammad Naufal, Nurul Hashimah Ahamed Hassain Malim},pdftitle={Supplementary material},pdfcreator={},pdfproducer={}}
 \graphicspath{{figures/}}
@@ -27,7 +30,7 @@ This supplement accompanies the article submitted to Statistics, Optimization \&
 
 \section{Smearing factors of the lognormal two-part model}\label{sup:smear}
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Smearing factors by stratum of the fitted log-mean, fit on the whole development cohort}\label{tab:s_smear}
 \small
@@ -39,11 +42,11 @@ Table~\ref{tab:s_smear} gives the ten smearing factors of the lognormal two-part
 
 \section{Selection rule by fold}\label{sup:lstar}
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Fold-wise difference in mean deviance, GLM minus LightGBM, and seed spread}\label{tab:s_lstar}
 \small
-\resizebox{\textwidth}{!}{\input{tables/tab_supp_lstar.tex}}
+\adjustbox{max width=\linewidth}{\input{tables/tab_supp_lstar.tex}}
 \end{table}
 
 Table~\ref{tab:s_lstar} lists the fold-wise differences $D_k$ in mean Tweedie deviance between the GLM and LightGBM, after each model's inner out-of-fold balance factor, together with their mean and the corrected standard error of the selection rule. LightGBM has the lower deviance in every fold on both rungs, and the mean difference exceeds the corrected standard error by a factor of about five on the full set and about four on the a priori set. The seed spread is the difference between the best inner losses of the two study seeds of the final study, in mean deviance units, and it is small relative to the fold-wise differences.
@@ -51,7 +54,7 @@ Table~\ref{tab:s_lstar} lists the fold-wise differences $D_k$ in mean Tweedie de
 
 \section{Shift between cohorts}\label{sup:shift}
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Registry of covariate shift between the development and test cohorts}\label{tab:s_shift}
 \small
@@ -66,7 +69,7 @@ Table~\ref{tab:s_shift} lists year-$t$ covariates and year-$t+1$ exposure of the
 
 Table~\ref{tab:s_runtime} gives the training and inference times of both learners on the four rungs of the article. On the whole development cohort, LightGBM on $A+E_{\mathrm{own}}$, $A+E_{\mathrm{pol}}$ and the full set lay on the Pareto front of deviance explained against training time.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Training and inference time on the whole development cohort}\label{tab:s_runtime}
 \small
@@ -76,10 +79,10 @@ Table~\ref{tab:s_runtime} gives the training and inference times of both learner
 
 \section{Comparability scores}\label{sup:comp}
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Mean absolute error and $R^2$ of every rung on the test cohort (post hoc, descriptive, tier 3)}\label{tab:s_maer2}
-\resizebox{\textwidth}{!}{\input{tables/tab_supp_mae_r2.tex}}
+\adjustbox{max width=\linewidth}{\input{tables/tab_supp_mae_r2.tex}}
 \end{table}
 
 Table~\ref{tab:s_maer2} reports the mean absolute error and $R^2 = 1 - \sum_i (y_i - \hat{\mu}_i)^2 / \sum_i (y_i - \bar{y})^2$, with $\bar{y}$ the observed mean cost of the test cohort, for predicted cost on the test cohort, beside the deviance explained of each rung; the intervals reuse the replicate weights of the main paired policy bootstrap (seeds $[S, 5000, b]$, $B=2{,}000$). These scores are not decision scores of this study: the mean absolute error is consistent for the median rather than the mean, and $R^2$ is a squared-error score that is consistent for the mean but weights the largest costs heavily and ignores the Tweedie variance structure. The table was produced after the test results were known, by a script outside the hash stamp (s8\_04\_amendment\_descriptives.py) that reads only the frozen test predictions, under an amendment of the analysis plan that the plan's amendment log records. Claims experience lowers the mean absolute error by 62.7 euros for the GLM and by 57.2 euros for LightGBM, and it raises $R^2$ by about 0.056 for both learners. The $R^2$ values stay below 0.10 and well below the corresponding deviance explained, and the interval of the full GLM is much wider than that of LightGBM, because a few large costs dominate squared errors. The intercept-only model has a slightly negative $R^2$ because its rate comes from the development cohort.
@@ -100,11 +103,11 @@ Figure~\ref{fig:s_devcurves} repeats the tier-1 comparison of the article at sco
 
 Table~\ref{tab:s_bands} gives observed over predicted cost by 2019 exposure band, described in the post hoc appendix of the article.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Observed over predicted cost by 2019 exposure band (LightGBM; post hoc)}\label{tab:s_bands}
 \small
-\resizebox{\textwidth}{!}{\input{tables/tab_supp_exposure_bands.tex}}
+\adjustbox{max width=\linewidth}{\input{tables/tab_supp_exposure_bands.tex}}
 \end{table}
 
 
@@ -112,34 +115,43 @@ Table~\ref{tab:s_bands} gives observed over predicted cost by 2019 exposure band
 
 The credibility benchmark is defined in the post hoc appendix of the article. Table~\ref{tab:s_cred_par} gives its estimated parameters by training part and Table~\ref{tab:s_cred_est} its increments on the test cohort and on development out-of-fold predictions.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Parameters of the credibility benchmark by training part}\label{tab:s_cred_par}
 \small
 \input{tables/tab_supp_cred_params.tex}
 \end{table}
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Increments of the credibility benchmark against the frozen co-insured features (post hoc)}\label{tab:s_cred_est}
 \small
-\resizebox{\textwidth}{!}{\input{tables/tab_supp_cred_estimates.tex}}
+\adjustbox{max width=\linewidth}{\input{tables/tab_supp_cred_estimates.tex}}
 \end{table}
 
 
+\FloatBarrier
 \section{Leakage registry}\label{sup:leakage}
 
 Table~\ref{tab:s_leakage} lists every column of the shared data file with its role and its use in the study. Columns recorded after the prediction date or written back from later information are never loaded as features, and the exposure of year $t+1$ enters only the offset and the evaluation.
 
+\begingroup
 \small
+% Table S9 spans two pages. Allow the page footer to stretch only.
+\makeatletter
+\patchcmd{\LT@output}{\unvbox\@cclv\copy\LT@foot\vss}
+  {\unvbox\@cclv\copy\LT@foot\vfil}{}{}
+\makeatother
+\renewcommand{\arraystretch}{1.08}
 \input{tables/tab_supp_leakage.tex}
-\normalsize
+\endgroup
 
 
+\clearpage
 \section{Literature queries}\label{sup:queries}
 
-The Scopus queries of the four clusters, exported on 25 September 2026, are listed below with the filter appended to every query.
-{\scriptsize
+The Scopus queries of the four clusters, exported on 25 October 2026, are listed below with the filter appended to every query.
+{\footnotesize
 \begin{verbatim}
 C1 (next-year health cost prediction):
 TITLE-ABS-KEY ( "health insurance" OR "medical insurance" OR "private health
@@ -179,7 +191,9 @@ TITLE-ABS-KEY ( ( insurance OR insurer* OR insured OR policyholder* OR actuar* )
             history" OR "past claim*"
         OR "prior claim*" OR "claims experience" OR ratemaking OR "rate making"
             OR "risk classification" ) )
-
+\end{verbatim}
+\newpage
+\begin{verbatim}
 C4 (machine learning for pricing and its evaluation):
 TITLE-ABS-KEY ( ( insurance OR insurer* OR policyholder* OR actuar* )
   AND ( "gradient boosting" OR xgboost OR lightgbm OR catboost OR "neural
